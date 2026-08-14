@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}
+Analysis Result
+{% endblock %}
+
+{% block content %}
+
+<div class="row fade-up">
+
+    <div class="col-lg-8">
+
+        <div class="card p-4 mb-4">
+
+            <h2 class="mb-4">
+                Resume Analysis
+            </h2>
+
+            <h5>ATS Compatibility</h5>
+
+            <div class="progress mb-4">
+
+                {% if ats_score >= 80 %}
+                <div class="progress-bar bg-success"
+                     style="width:{{ ats_score }}%;">
+                    {{ ats_score }}%
+                </div>
+
+                {% elif ats_score >= 60 %}
+                <div class="progress-bar bg-warning"
+                     style="width:{{ ats_score }}%;">
+                    {{ ats_score }}%
+                </div>
+
+                {% else %}
+                <div class="progress-bar bg-danger"
+                     style="width:{{ ats_score }}%;">
+                    {{ ats_score }}%
+                </div>
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+            <h4>Detected Skills</h4>
+
+            {% for skill in skills %}
+            <span class="skill-badge">
+                {{ skill }}
+            </span>
+            {% endfor %}
+
+            <hr>
+
+            <h4>Matched Skills</h4>
+
+            {% for skill in matched %}
+            <span class="skill-badge">
+                {{ skill }}
+            </span>
+            {% endfor %}
+
+            <hr>
+
+            <h4>Missing Skills</h4>
+
+            {% for skill in missing %}
+            <span class="skill-badge skill-missing">
+                {{ skill }}
+            </span>
+            {% endfor %}
+
+        </div>
+
+        <div class="card p-4">
+
+            <h3>AI Summary</h3>
+            <pre>{{ summary }}</pre>
+
+            <h3>Strengths</h3>
+            <pre>{{ strengths }}</pre>
+
+            <h3>Weaknesses</h3>
+            <pre>{{ weaknesses }}</pre>
+
+            <h3>Suggestions</h3>
+            <pre>{{ suggestions }}</pre>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <!-- ATS Chart -->
+
+        <div class="card p-4 mb-4">
+
+            <h4 class="text-center">
+                ATS Score
+            </h4>
+
+            <canvas id="scoreChart"></canvas>
+
+        </div>
+
+        <!-- Skill Chart -->
+
+        <div class="card p-4 mb-4">
+
+            <h4 class="text-center">
+                Skill Distribution
+            </h4>
+
+            <canvas id="skillChart"></canvas>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="card p-4 mb-4">
+
+            <h4 class="mb-3">
+                Statistics
+            </h4>
+
+            <table class="table">
+
+                <tr>
+                    <td>Total Skills</td>
+                    <td>{{ skills|length }}</td>
+                </tr>
+
+                <tr>
+                    <td>Matched</td>
+                    <td>{{ matched|length }}</td>
+                </tr>
+
+                <tr>
+                    <td>Missing</td>
+                    <td>{{ missing|length }}</td>
+                </tr>
+
+                <tr>
+                    <td>ATS Score</td>
+                    <td>{{ ats_score }}%</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="card p-4">
+
+            <a href="/"
+               class="btn btn-primary mb-3 w-100">
+
+                Analyze Another Resume
+
+            </a>
+
+            <button
+                onclick="window.print()"
+                class="btn btn-success w-100">
+
+                Download Report
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+new Chart(
+
+document.getElementById("scoreChart"),
+
+{
+
+type:"doughnut",
+
+data:{
+
+labels:["ATS","Remaining"],
+
+datasets:[{
+
+data:[{{ ats_score }},100-{{ ats_score }}]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:"bottom"
+
+}
+
+}
+
+}
+
+}
+
+);
+
+new Chart(
+
+document.getElementById("skillChart"),
+
+{
+
+type:"pie",
+
+data:{
+
+labels:[
+
+"Matched",
+
+"Missing"
+
+],
+
+datasets:[{
+
+data:[
+
+{{ matched|length }},
+
+{{ missing|length }}
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:"bottom"
+
+}
+
+}
+
+}
+
+}
+
+);
+
+</script>
+
+{% endblock %}

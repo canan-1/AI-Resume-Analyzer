@@ -1,0 +1,362 @@
+/* ===========================================================
+   AI Resume Analyzer v3
+=========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(
+        135deg,
+        #1d3557,
+        #457b9d,
+        #a8dadc
+    );
+
+    background-attachment:fixed;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.navbar-brand{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+/* Glass Card */
+
+.card{
+
+    border:none;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+
+        0 15px 35px rgba(0,0,0,.25);
+
+    color:white;
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+/* Headings */
+
+h1,h2,h3,h4,h5{
+
+    font-weight:700;
+
+}
+
+/* Form */
+
+.form-control{
+
+    border-radius:14px;
+
+    padding:14px;
+
+    border:none;
+
+}
+
+.form-control:focus{
+
+    box-shadow:
+
+        0 0 0 .25rem rgba(255,255,255,.25);
+
+}
+
+/* Buttons */
+
+.btn{
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.btn-primary{
+
+    background:#00b4d8;
+
+    border:none;
+
+}
+
+.btn-primary:hover{
+
+    background:#0096c7;
+
+    transform:scale(1.03);
+
+}
+
+/* Progress */
+
+.progress{
+
+    height:32px;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    background:#dfe6e9;
+
+}
+
+.progress-bar{
+
+    font-size:15px;
+
+    font-weight:bold;
+
+}
+
+/* Skill Badges */
+
+.skill-badge{
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    margin:5px;
+
+    border-radius:30px;
+
+    background:#00b894;
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+.skill-missing{
+
+    background:#e63946;
+
+}
+
+/* Stats Cards */
+
+.stat-card{
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+    color:white;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.stat-number{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+.stat-title{
+
+    font-size:18px;
+
+}
+
+/* Upload */
+
+.upload-box{
+
+    border:3px dashed white;
+
+    border-radius:20px;
+
+    padding:50px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    cursor:pointer;
+
+}
+
+.upload-box:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+/* Tables */
+
+.table{
+
+    color:white;
+
+}
+
+.table thead{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+/* Pre */
+
+pre{
+
+    background:rgba(255,255,255,.15);
+
+    color:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    white-space:pre-wrap;
+
+}
+
+/* Charts */
+
+.chart-box{
+
+    background:rgba(255,255,255,.12);
+
+    padding:25px;
+
+    border-radius:20px;
+
+}
+
+/* Footer */
+
+footer{
+
+    color:white;
+
+    text-align:center;
+
+    margin-top:50px;
+
+    opacity:.8;
+
+}
+
+/* Animation */
+
+.fade-up{
+
+    animation:fadeUp .7s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .navbar-brand{
+
+        font-size:20px;
+
+    }
+
+    .stat-number{
+
+        font-size:28px;
+
+    }
+
+}
+canvas{
+
+background:white;
+
+border-radius:15px;
+
+padding:20px;
+
+}
